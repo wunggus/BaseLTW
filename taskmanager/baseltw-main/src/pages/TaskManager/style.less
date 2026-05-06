@@ -1,0 +1,513 @@
+// TaskManager — Dark Obsidian + Emerald theme
+// Monospace precision, dark slate, sharp green/teal accents
+
+@tm-bg: #0f1117;
+@tm-surface: #1a1d27;
+@tm-surface2: #242836;
+@tm-border: #2e3347;
+@tm-text: #e2e8f0;
+@tm-text-dim: #64748b;
+@tm-text-muted: #475569;
+@tm-green: #34d399;
+@tm-blue: #38bdf8;
+@tm-red: #f87171;
+@tm-yellow: #fbbf24;
+@tm-purple: #a78bfa;
+@tm-accent: #10b981;
+
+// ── Layout ───────────────────────────────────────────────────────────────────
+.tm-wrap {
+	background: @tm-bg;
+	min-height: 100vh;
+	color: @tm-text;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Text', sans-serif;
+
+	// Override Ant Design for dark theme inside TaskManager
+	.ant-table {
+		background: @tm-surface;
+		color: @tm-text;
+	}
+	.ant-table-thead > tr > th {
+		background: @tm-surface2 !important;
+		color: @tm-text-dim !important;
+		border-bottom: 1px solid @tm-border !important;
+		font-size: 11px;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		font-weight: 600;
+	}
+	.ant-table-tbody > tr > td {
+		border-bottom: 1px solid @tm-border !important;
+		background: transparent !important;
+		color: @tm-text;
+	}
+	.ant-table-tbody > tr:hover > td {
+		background: @tm-surface2 !important;
+	}
+	.ant-pagination-item {
+		background: @tm-surface2 !important;
+		border-color: @tm-border !important;
+		a { color: @tm-text-dim !important; }
+	}
+	.ant-pagination-item-active {
+		border-color: @tm-green !important;
+		background: rgba(52, 211, 153, 0.1) !important;
+		a { color: @tm-green !important; }
+	}
+	.ant-pagination-prev .ant-pagination-item-link,
+	.ant-pagination-next .ant-pagination-item-link {
+		background: @tm-surface2 !important;
+		border-color: @tm-border !important;
+		color: @tm-text-dim !important;
+	}
+	.ant-empty-description { color: @tm-text-muted !important; }
+	.ant-select-selector {
+		background: @tm-surface2 !important;
+		border-color: @tm-border !important;
+		color: @tm-text !important;
+	}
+	.ant-select-arrow { color: @tm-text-dim !important; }
+	.ant-input {
+		background: @tm-surface2 !important;
+		border-color: @tm-border !important;
+		color: @tm-text !important;
+		&::placeholder { color: @tm-text-muted !important; }
+		&:focus, &:hover { border-color: @tm-green !important; box-shadow: none !important; }
+	}
+	.ant-input-affix-wrapper {
+		background: @tm-surface2 !important;
+		border-color: @tm-border !important;
+		.ant-input { background: transparent !important; border: none !important; }
+		&:hover, &:focus-within { border-color: @tm-green !important; }
+	}
+	.ant-select-dropdown {
+		background: @tm-surface2 !important;
+		border: 1px solid @tm-border !important;
+		.ant-select-item { color: @tm-text !important; }
+		.ant-select-item:hover, .ant-select-item-option-active { background: @tm-surface !important; }
+		.ant-select-item-option-selected { background: rgba(52, 211, 153, 0.1) !important; color: @tm-green !important; }
+	}
+}
+
+// ── Topbar ───────────────────────────────────────────────────────────────────
+.tm-topbar {
+	background: @tm-surface;
+	border-bottom: 1px solid @tm-border;
+	padding: 0 28px;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+
+	&-inner {
+		display: flex;
+		align-items: center;
+		height: 56px;
+		gap: 0;
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+
+	&-logo {
+		font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+		font-size: 16px;
+		font-weight: 700;
+		color: @tm-green;
+		letter-spacing: -0.5px;
+		margin-right: 32px;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		.logo-bracket {
+			color: @tm-text-muted;
+			font-size: 20px;
+		}
+	}
+
+	&-nav {
+		display: flex;
+		gap: 2px;
+		flex: 1;
+
+		.nav-item {
+			padding: 6px 16px;
+			border-radius: 6px;
+			font-size: 13px;
+			font-weight: 500;
+			color: @tm-text-dim;
+			cursor: pointer;
+			border: none;
+			background: none;
+			transition: all 0.15s;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+
+			&:hover { color: @tm-text; background: @tm-surface2; }
+			&.active { color: @tm-green; background: rgba(52, 211, 153, 0.08); }
+		}
+	}
+
+	&-add-btn {
+		height: 34px !important;
+		background: @tm-green !important;
+		border-color: @tm-green !important;
+		color: #0a1f17 !important;
+		font-weight: 700 !important;
+		font-size: 13px !important;
+		border-radius: 8px !important;
+		display: flex !important;
+		align-items: center !important;
+		gap: 6px !important;
+
+		&:hover {
+			background: #10b981 !important;
+			border-color: #10b981 !important;
+			transform: translateY(-1px);
+		}
+	}
+}
+
+// ── Page content wrapper ─────────────────────────────────────────────────────
+.tm-page {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 32px 28px;
+
+	@media (max-width: 768px) {
+		padding: 20px 16px;
+	}
+}
+
+// ── Section title ─────────────────────────────────────────────────────────────
+.tm-section-title {
+	font-size: 22px;
+	font-weight: 700;
+	color: @tm-text;
+	letter-spacing: -0.3px;
+	margin-bottom: 4px;
+}
+
+.tm-section-sub {
+	font-size: 13px;
+	color: @tm-text-dim;
+	margin-bottom: 24px;
+}
+
+// ── Stat card ────────────────────────────────────────────────────────────────
+.tm-stat-card {
+	background: @tm-surface;
+	border: 1px solid @tm-border;
+	border-radius: 14px;
+	padding: 22px 24px;
+	position: relative;
+	overflow: hidden;
+	transition: border-color 0.2s;
+
+	&:hover { border-color: @tm-text-muted; }
+
+	.stat-glow {
+		position: absolute;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		top: -20px;
+		right: -20px;
+		opacity: 0.12;
+		filter: blur(20px);
+	}
+
+	.stat-icon {
+		width: 40px;
+		height: 40px;
+		border-radius: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 18px;
+		margin-bottom: 14px;
+	}
+
+	.stat-value {
+		font-family: 'SF Mono', 'Fira Code', monospace;
+		font-size: 36px;
+		font-weight: 800;
+		line-height: 1;
+		margin-bottom: 4px;
+	}
+
+	.stat-label {
+		font-size: 12px;
+		color: @tm-text-dim;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+
+	.stat-delta {
+		margin-top: 12px;
+		font-size: 12px;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+}
+
+// ── Progress ring ─────────────────────────────────────────────────────────────
+.tm-progress-ring {
+	transform: rotate(-90deg);
+
+	circle {
+		transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+}
+
+// ── Kanban ────────────────────────────────────────────────────────────────────
+.tm-kanban {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	align-items: start;
+
+	@media (max-width: 1024px) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	@media (max-width: 768px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.tm-kanban-col {
+	background: @tm-surface;
+	border: 1px solid @tm-border;
+	border-radius: 14px;
+	overflow: hidden;
+	min-height: 200px;
+
+	&-header {
+		padding: 14px 16px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid @tm-border;
+
+		.col-title {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 13px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.8px;
+		}
+
+		.col-count {
+			font-family: 'SF Mono', monospace;
+			font-size: 11px;
+			font-weight: 700;
+			padding: 2px 8px;
+			border-radius: 20px;
+		}
+	}
+
+	&-body {
+		padding: 12px;
+		min-height: 120px;
+
+		&.drag-over {
+			background: rgba(52, 211, 153, 0.04);
+		}
+	}
+}
+
+// ── Task card ─────────────────────────────────────────────────────────────────
+.tm-task-card {
+	background: @tm-surface2;
+	border: 1px solid @tm-border;
+	border-radius: 10px;
+	padding: 14px;
+	margin-bottom: 8px;
+	cursor: grab;
+	transition: all 0.15s;
+	position: relative;
+
+	&:hover {
+		border-color: @tm-text-muted;
+		transform: translateY(-1px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+	}
+
+	&.is-dragging {
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+		border-color: @tm-green;
+		transform: rotate(2deg);
+		cursor: grabbing;
+	}
+
+	&-priority-bar {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 3px;
+		border-radius: 10px 0 0 10px;
+	}
+
+	&-name {
+		font-size: 13px;
+		font-weight: 600;
+		color: @tm-text;
+		line-height: 1.4;
+		margin-bottom: 8px;
+		padding-left: 6px;
+	}
+
+	&-desc {
+		font-size: 11px;
+		color: @tm-text-dim;
+		line-height: 1.5;
+		padding-left: 6px;
+		margin-bottom: 10px;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	&-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-bottom: 10px;
+		padding-left: 6px;
+	}
+
+	&-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-left: 6px;
+		padding-top: 8px;
+		border-top: 1px solid @tm-border;
+	}
+
+	&-deadline {
+		font-family: 'SF Mono', 'Fira Code', monospace;
+		font-size: 11px;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+
+		&.overdue { color: @tm-red; }
+		&.soon { color: @tm-yellow; }
+		&.normal { color: @tm-text-dim; }
+	}
+
+	&-actions {
+		display: flex;
+		gap: 2px;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	&:hover &-actions {
+		opacity: 1;
+	}
+}
+
+// ── Tag chip ─────────────────────────────────────────────────────────────────
+.tm-tag {
+	font-size: 10px;
+	font-weight: 600;
+	padding: 2px 7px;
+	border-radius: 4px;
+	background: @tm-border;
+	color: @tm-text-dim;
+	font-family: 'SF Mono', monospace;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+// ── Priority badge ────────────────────────────────────────────────────────────
+.tm-priority {
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-family: 'SF Mono', monospace;
+}
+
+// ── Form modal dark ───────────────────────────────────────────────────────────
+.tm-modal {
+	.ant-modal-content {
+		background: @tm-surface !important;
+		border: 1px solid @tm-border !important;
+		border-radius: 16px !important;
+		box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7) !important;
+	}
+	.ant-modal-header {
+		background: @tm-surface !important;
+		border-bottom: 1px solid @tm-border !important;
+		border-radius: 16px 16px 0 0 !important;
+	}
+	.ant-modal-title { color: @tm-text !important; }
+	.ant-modal-close { color: @tm-text-dim !important; &:hover { color: @tm-text !important; } }
+	.ant-form-item-label > label { color: @tm-text-dim !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600 !important; }
+	.ant-input, .ant-input-affix-wrapper { background: @tm-surface2 !important; border-color: @tm-border !important; color: @tm-text !important; border-radius: 8px !important; }
+	.ant-input-textarea textarea { background: @tm-surface2 !important; color: @tm-text !important; &::placeholder { color: @tm-text-muted !important; } }
+	.ant-picker { background: @tm-surface2 !important; border-color: @tm-border !important; color: @tm-text !important; border-radius: 8px !important; width: 100%; }
+	.ant-picker-input > input { color: @tm-text !important; &::placeholder { color: @tm-text-muted !important; } }
+	.ant-picker-suffix { color: @tm-text-dim !important; }
+	.ant-select-selector { border-radius: 8px !important; }
+	.ant-select-multiple .ant-select-selection-item {
+		background: @tm-border !important;
+		border-color: @tm-border !important;
+		color: @tm-text !important;
+		border-radius: 4px !important;
+	}
+	.ant-modal-footer { border-top: 1px solid @tm-border !important; background: @tm-surface !important; }
+}
+
+// ── Filter row ────────────────────────────────────────────────────────────────
+.tm-filter-bar {
+	background: @tm-surface;
+	border: 1px solid @tm-border;
+	border-radius: 12px;
+	padding: 14px 18px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+}
+
+// ── Dashboard activity bar ────────────────────────────────────────────────────
+.tm-activity-bar {
+	background: @tm-surface;
+	border: 1px solid @tm-border;
+	border-radius: 14px;
+	padding: 20px 24px;
+	margin-top: 24px;
+}
+
+// ── Scrollbar ────────────────────────────────────────────────────────────────
+.tm-kanban-col-body {
+	scrollbar-width: thin;
+	scrollbar-color: @tm-border transparent;
+
+	&::-webkit-scrollbar { width: 4px; }
+	&::-webkit-scrollbar-track { background: transparent; }
+	&::-webkit-scrollbar-thumb { background: @tm-border; border-radius: 4px; }
+}
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 576px) {
+	.tm-topbar { padding: 0 16px; }
+	.tm-topbar-logo { font-size: 14px; }
+	.tm-topbar-nav .nav-item span { display: none; }
+}
